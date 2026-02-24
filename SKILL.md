@@ -1,80 +1,62 @@
 ---
 name: bugbounty
-description: Bug bounty hunting skill specialized for HackerOne. USE WHEN user needs help with bug bounty methodology, vulnerability hunting, HackerOne reports, recon pipelines, program selection, or bounty optimization.
+description: Bug bounty hunting skill for HackerOne, Bugcrowd, Intigriti, and direct programs. USE WHEN user needs help with bug bounty methodology, vulnerability hunting on public programs, writing bug reports for platforms, recon pipelines for asset discovery, program selection, bounty optimization, CVSS scoring for reports, or communication with triage teams. This is for hunting on public platforms — for formal pentesting engagements, use the offsec skill instead.
 ---
 
-# Bug Bounty — HackerOne Hunting Skill
+# Bug Bounty Hunting Skill
 
-Specialized skill for bug bounty hunting on the HackerOne platform. Covers the full lifecycle from program selection to payout.
+Full lifecycle from program selection to payout on bug bounty platforms.
 
-## Dynamic Context Loading (CRITICAL)
+## What I Can and Cannot Do
 
-**This is NOT a passive reference.** During any bug bounty engagement, proactively load the relevant files based on what phase the user is working on.
+- **I can:** Help select programs, plan recon pipelines, generate tool commands, analyze scan output, identify attack surface, suggest vulnerability classes to test, write professional reports, calculate CVSS scores, draft triage responses
+- **I cannot:** Execute recon tools directly on targets, interact with live applications, validate vulnerabilities in real time, determine if a finding is a duplicate
+- **Use me for:** Strategy, recon planning, report writing, CVSS scoring, technique research
+- **Don't rely on me for:** Live testing, real-time exploitation, duplicate assessment
 
-### How It Works
+---
 
-When the user describes their current task, read the corresponding files BEFORE providing guidance. Never guess — load the context first.
+## Dynamic Context Loading
 
-### Trigger: Phase-Based Loading
+During any bug bounty session, load the relevant files based on the current phase. Read BEFORE you advise.
 
-| User is working on... | Read these files |
+| Working on... | Read these files |
 |---|---|
-| Choosing a program / getting started | `workflows/program-selection.md` |
-| Subdomain enum / asset discovery | `workflows/recon-pipeline.md`, `tools/subfinder-amass.md` |
+| Choosing a program | `workflows/program-selection.md` |
+| Subdomain enumeration | `workflows/recon-pipeline.md`, `tools/subfinder-amass.md` |
 | HTTP probing / crawling | `tools/httpx-katana.md` |
-| URL harvesting / historical data | `tools/gau-waybackurls.md` |
-| Directory fuzzing / content discovery | `tools/ffuf-dirsearch.md` |
-| Vulnerability scanning / templates | `tools/nuclei.md`, `configs/nuclei-templates.md` |
+| URL harvesting | `tools/gau-waybackurls.md` |
+| Directory fuzzing | `tools/ffuf-dirsearch.md` |
+| Vulnerability scanning | `tools/nuclei.md`, `configs/nuclei-templates.md` |
 | Parameter discovery | `tools/paramspider-arjun.md` |
-| Manual testing with proxy | `tools/burp-suite-bb.md` |
+| Manual proxy testing | `tools/burp-suite-bb.md` |
 | XSS hunting | `checklists/vulnerability-testing.md`, `templates/report-xss.md` |
 | IDOR testing | `checklists/vulnerability-testing.md`, `templates/report-idor.md` |
 | SSRF testing | `checklists/vulnerability-testing.md`, `templates/report-ssrf.md` |
 | SQL injection | `tools/sqlmap-bb.md`, `templates/report-sqli.md` |
-| XSS scanning automation | `tools/dalfox.md` |
+| XSS scanning | `tools/dalfox.md` |
+| API / GraphQL / modern attacks | `references/modern-web-attacks.md` |
 | Writing a report | `workflows/reporting.md`, `templates/report-generic.md` |
 | Full hunting session | `workflows/hunting-methodology.md` |
-| Setting up recon automation | `scripts/recon_pipeline.py`, `configs/gf-patterns.md` |
-| Scope parsing / program rules | `scripts/scope_parser.py` |
-| Monitoring for new assets | `scripts/subdomain_monitor.py` |
+| Recon automation | `scripts/recon_pipeline.py`, `configs/gf-patterns.md` |
+| Scope parsing | `scripts/scope_parser.py` |
+| Asset monitoring | `scripts/subdomain_monitor.py` |
 
 ### Workflow Example: Full Hunt
 
-1. User says "I want to hunt on program X"
-   - Read `workflows/program-selection.md` → guide program evaluation
-2. User confirms program, starts recon
-   - Read `workflows/recon-pipeline.md` → run full recon pipeline
-   - Read `tools/subfinder-amass.md` → subdomain enumeration
-   - Read `tools/httpx-katana.md` → probe and crawl live hosts
-3. User finds interesting endpoints
-   - Read `tools/ffuf-dirsearch.md` → content discovery
-   - Read `tools/paramspider-arjun.md` → parameter hunting
-4. User identifies potential vulnerability
-   - Read `checklists/vulnerability-testing.md` → systematic testing
-   - Read relevant tool file for exploitation
-5. User confirms vulnerability, needs to report
-   - Read `workflows/reporting.md` → report structure and CVSS
-   - Read relevant `templates/report-*.md` → vulnerability-specific template
-
-### Key Rule: Read BEFORE you advise.
+1. "I want to hunt on program X" → Read `workflows/program-selection.md`
+2. Program confirmed, start recon → Read `workflows/recon-pipeline.md` + tool files
+3. Find interesting endpoints → Read `tools/ffuf-dirsearch.md` + `tools/paramspider-arjun.md`
+4. Identify potential vulnerability → Read `checklists/vulnerability-testing.md`
+5. Confirm vulnerability → Read `workflows/reporting.md` + relevant `templates/report-*.md`
 
 ---
 
-## When to Use This Skill
+## Platform Quick Reference
 
-- User asks about bug bounty hunting or HackerOne
-- User needs help with recon, scanning, or vulnerability testing for bug bounty
-- User wants to write or improve a HackerOne report
-- User needs help selecting a program or understanding scope
-- User asks about CVSS scoring or severity assessment
-- User wants to set up automated recon pipelines
-- User asks about HackerOne reputation, payments, or program mechanics
+### HackerOne
 
----
-
-## HackerOne Platform Quick Reference
-
-### Reputation System
+**Reputation system:**
 
 | Event | Points |
 |---|---|
@@ -83,25 +65,41 @@ When the user describes their current task, read the corresponding files BEFORE 
 | Informative | 0 |
 | Not Applicable | -5 |
 | Spam | -10 |
-| Bounty (severe, above mean+1std) | +50 |
-| Bounty (high, above average) | +25 |
-| Bounty (medium, near average) | +15 |
-| Bounty (low, below average) | +10 |
-| Retesting participation | +2 |
+| Bounty (above mean+1std) | +50 |
+| Bounty (above average) | +25 |
+| Bounty (near average) | +15 |
+| Bounty (below average) | +10 |
 
-Starting reputation: **100**. Signal = average reputation per report (perfect = 7.00).
+Starting reputation: **100**. Signal = average reputation per report.
 
-### Report Lifecycle
-
+**Report lifecycle:**
 ```
 New → Triaged → Resolved (+bounty)
 New → Needs More Info → (30 days) → Informative
-New → Duplicate
-New → Not Applicable
-New → Spam
+New → Duplicate | Not Applicable | Spam
 ```
 
-### Severity / CVSS Ranges
+### Bugcrowd
+- Uses Vulnerability Rating Taxonomy (VRT) instead of CVSS for classification
+- Priority ratings: P1 (critical) through P5 (informational)
+- Crowd-sourced triage model — different workflow from H1
+- Points-based leaderboard system
+
+### Intigriti
+- European-focused platform
+- Triage SLA is generally faster
+- Uses CVSS for severity
+- Unique "Smart Contract" bug bounty programs
+
+### Direct Programs (Google VRP, Apple, Microsoft)
+- Often have their own submission portals
+- Bounty tables can be significantly higher
+- Longer response times but larger payouts
+- Read program-specific rules carefully — each has unique scope definitions
+
+---
+
+## Severity / CVSS Ranges
 
 | Severity | CVSS Score | Typical Bounty |
 |---|---|---|
@@ -110,7 +108,7 @@ New → Spam
 | Medium | 4.0 - 6.9 | $500 - $2,000 |
 | Low | 0.1 - 3.9 | $50 - $500 |
 
-### Top Vulnerability Classes (by reward)
+## Top Vulnerability Classes (by reward)
 
 1. **RCE / Code Injection** — Highest payouts
 2. **SSRF** — Rising ~10% YoY in bounties
@@ -170,7 +168,7 @@ cat urls.txt | gf idor > potential_idor.txt
 - HTTP requests as text, not just screenshots
 - Use `alert(document.domain)` for XSS, not `alert(1)`
 - Include `curl` commands triagers can execute
-- Upload videos directly to HackerOne
+- Upload videos directly to the platform
 - Use two test accounts for IDOR proof
 
 ---
@@ -178,52 +176,40 @@ cat urls.txt | gf idor > potential_idor.txt
 ## Skill Contents
 
 ### Workflows (`workflows/`)
-- `hunting-methodology.md` — Full end-to-end hunting methodology
-- `recon-pipeline.md` — Automated reconnaissance pipeline
-- `reporting.md` — Report writing, CVSS scoring, communication
-- `program-selection.md` — How to evaluate and pick programs
+- `hunting-methodology.md` — Full end-to-end methodology
+- `recon-pipeline.md` — Automated recon pipeline
+- `reporting.md` — Report writing, CVSS scoring, triage communication
+- `program-selection.md` — Program evaluation and selection
 
 ### Tools (`tools/`)
 - `subfinder-amass.md` — Subdomain enumeration
 - `httpx-katana.md` — HTTP probing and web crawling
-- `nuclei.md` — Template-based vulnerability scanning
-- `ffuf-dirsearch.md` — Directory and content fuzzing
-- `burp-suite-bb.md` — Proxy-based manual testing for bug bounty
+- `nuclei.md` — Template-based scanning
+- `ffuf-dirsearch.md` — Content fuzzing
+- `burp-suite-bb.md` — Manual proxy testing
 - `sqlmap-bb.md` — SQL injection testing
-- `dalfox.md` — XSS scanning and analysis
+- `dalfox.md` — XSS scanning
 - `gau-waybackurls.md` — Historical URL harvesting
 - `paramspider-arjun.md` — Parameter discovery
 
-### Checklists (`checklists/`)
-- `program-selection.md` — Program evaluation checklist
-- `recon.md` — Reconnaissance phase checklist
-- `vulnerability-testing.md` — Testing checklist by vulnerability class
-- `report-submission.md` — Pre-submission quality checklist
+### References (`references/`)
+- `modern-web-attacks.md` — API security, GraphQL, smuggling, cache poisoning, cloud bugs
 
-### Configs (`configs/`)
-- `nuclei-templates.md` — Custom nuclei template patterns
-- `gf-patterns.md` — Grep-friendly patterns for vulnerability discovery
-- `burp-config.md` — Burp Suite configuration for bug bounty
+### Checklists (`checklists/`)
+- Program selection, recon, vulnerability testing, report submission
+
+### Templates (`templates/`)
+- XSS, IDOR, SSRF, SQLi, and generic report templates
 
 ### Scripts (`scripts/`)
 - `recon_pipeline.py` — Automated recon orchestrator
-- `subdomain_monitor.py` — Continuous subdomain monitoring
-- `report_template.py` — Report generator from findings
-- `scope_parser.py` — HackerOne scope parser
-
-### Templates (`templates/`)
-- `report-xss.md` — XSS report template
-- `report-idor.md` — IDOR report template
-- `report-ssrf.md` — SSRF report template
-- `report-sqli.md` — SQL Injection report template
-- `report-generic.md` — Generic vulnerability report template
+- `subdomain_monitor.py` — Continuous monitoring
+- `report_template.py` — Report generator
+- `scope_parser.py` — Scope parser
 
 ---
 
 ## Legal & Ethics
-
-### Safe Harbor
-HackerOne provides Gold Standard Safe Harbor (GSSH) for traditional systems and AI Research Safe Harbor (AI RSH) for AI systems. Good-faith research within scope is protected.
 
 ### Rules
 1. ALWAYS read the full program policy before testing
@@ -236,13 +222,6 @@ HackerOne provides Gold Standard Safe Harbor (GSSH) for traditional systems and 
 8. Report promptly — don't stockpile vulnerabilities
 9. Bounty income is taxable — track earnings
 
-### Authorization Context
-This skill is designed for:
-- Authorized bug bounty hunting on HackerOne programs
-- CTF competitions with web/application challenges
-- Security research in lab environments
-- Educational purposes and skill development
-
 ---
 
 ## Sources
@@ -252,8 +231,3 @@ This skill is designed for:
 - [Hacker101](https://www.hacker101.com)
 - [OWASP Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
 - [ProjectDiscovery Tools](https://github.com/projectdiscovery)
-- [Bug Bounty Methodology 2025](https://github.com/amrelsagaei/Bug-Bounty-Hunting-Methodology-2025)
-
----
-
-Generated: 2026-02-20 | v1.0 — Initial release
